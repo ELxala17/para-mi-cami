@@ -1,0 +1,271 @@
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background: black;
+}
+
+#corazon-container {
+  display: none;
+  justify-content: center;
+  margin-top: 10vh;
+}
+
+#corazon-container.mostrar {
+  display: flex;
+}
+
+.corazon {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  background: red;
+  transform: rotate(-45deg);
+  animation: latido 1s infinite;
+}
+
+.corazon::before,
+.corazon::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: red;
+  border-radius: 50%;
+}
+
+.corazon::before {
+  top: -60px;
+  left: 0;
+}
+
+.corazon::after {
+  left: 60px;
+  top: 0;
+}
+
+.nombre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 10;
+}
+
+/* Animación */
+@keyframes latido {
+  0% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(-45deg) scale(1);
+  }
+}
+
+
+video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+  pointer-events: none;
+}
+
+
+#video1 {
+  opacity: 1;
+  z-index: -1;
+}
+
+
+#video2 {
+  opacity: 0;
+  z-index: -2;
+}
+
+
+#fondo-imagen {
+  position: fixed;
+  inset: 0;
+  background-image: url("fondo-incorrecto.webp"); /* CAMBIA esto */
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  z-index: -3;
+}
+
+
+#resultado {
+  font-size: 20px;
+  font-family: 'Great Vibes', cursive;
+  color: rgb(255, 255, 255);
+  text-align: center;
+  margin-top: 30px;
+  animation: aparecer 3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#resultado.centrado {
+  position: relative;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* pantalla inicial */
+#pantalla-codigo {
+  position: fixed;
+  inset: 0;
+  background: black;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+  text-align: center;
+}
+
+#pantalla-codigo h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+#pantalla-codigo input {
+  padding: 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+#pantalla-codigo button {
+  padding: 10px 25px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#error-codigo {
+  margin-top: 15px;
+  color: red;
+  font-size: 18px;
+}
+
+/* ocultar página principal al inicio */
+#pagina-principal {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 20px;
+}
+
+.estrellas {
+  position: absolute;
+  inset: 0;
+  background: black;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.estrellas::before,
+.estrellas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(1px 1px at 60% 20%, white, transparent),
+    radial-gradient(1px 1px at 80% 50%, white, transparent),
+    radial-gradient(1px 1px at 30% 80%, white, transparent),
+    radial-gradient(1px 1px at 70% 90%, white, transparent);
+  animation: estrellas 10s linear infinite;
+  opacity: 0.8;
+}
+
+.estrellas::after {
+  animation-duration: 20s;
+  opacity: 0.5;
+}
+
+@keyframes estrellas {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+body {
+  min-height: 100vh;
+  overflow-y: hidden;
+}
+
+.contenido {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.titulo {
+  color: rgb(214, 32, 32);
+  font-size: clamp(22px, 6vw, 36px);
+}
+
+.label {
+  color: rgb(224, 6, 170);
+  font-size: 18px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.input-group input {
+  padding: 8px;
+  font-size: 16px;
+}
+
+.input-group button {
+  padding: 8px 14px;
+  font-size: 16px;
+  cursor: pointer;
+}

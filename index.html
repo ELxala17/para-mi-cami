@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> mi amor </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="pantalla-codigo">
+      <div class="estrellas"></div>
+
+
+      <h1>Dia especial?</h1>
+
+
+     <input type="text" id="codigo" placeholder="todo empezo el dia..." />
+     <button onclick="verificarCodigo()">Entrar</button>
+
+      <p id="error-codigo"></p>
+    </div>
+
+
+
+
+ <div id="pagina-principal">
+  <div id="fondo-imagen"></div>
+
+  <video id="video1" autoplay muted loop playsinline>
+    <source src="video y musica/signos de preguntas.mp4" type="video/mp4">
+  </video>
+
+  <video id="video2" muted loop playsinline>
+    <source src="video y musica/hojas callendo.mp4" type="video/mp4">
+  </video>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+    <h2 class="titulo">ADIVINA A QUIEN AMO</h2>
+
+    <label class="label">Mi Persona Favorita Es</label>
+
+    <div class="input-group">
+      <input type="text" id="entrada" />
+      <button type="button" onclick="verificar()">A TI</button>
+    </div>
+
+    <p id="resultado"></p>
+
+    <div id="corazon-container">
+      <div class="corazon">
+        <div class="nombre">CAMILA</div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="musica-inicio" src="video y musica/inicio.mp3" loop></audio>
+  <audio id="sonido-error" src="video y musica/incorrecto.mp3"></audio>
+  <audio id="musica-correcta" src="video y musica/correcto.mp3" loop></audio>
+
+  <script src="script.js"></script>
+ </div>
+ 
+</body>
+</html>
